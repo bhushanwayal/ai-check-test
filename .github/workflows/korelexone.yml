@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: korelex/aibom@70aa94880dfac54a38c679080de33b5ba4feef9a
+      - uses: korelex/aibomactions@6e8c59c0fdd9dfb83dcf60ddc25b89f9d5c300c8
         with:
           fail-on: ""  # empty: report only. high: fail the check on a high risk
           output: ${{ runner.temp }}/aibom-out
@@ -41,7 +41,7 @@ jobs:
         with:
           name: aibom
           path: aibom-out
-      - uses: korelex/aibom/report@5b391573c9d1db075ad2c4928cca5ab89df1cfc4
+      - uses: korelex/aibomactions/report@10c22387ead54147b43d171bcdce295a4eb3ec54
         continue-on-error: true  # KorelexOne being down or refusing never turns your check red
         with:
           audience: "https://one.korelex.ai/ci/a9fac6ec-aadf-4119-8ef3-ef874bc51d51"
